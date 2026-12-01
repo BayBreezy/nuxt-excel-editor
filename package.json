@@ -1,0 +1,109 @@
+{
+  "name": "nuxt-excel-editor",
+  "version": "0.0.1",
+  "description": "A spreadsheet editor for Nuxt: formulas, XLSX and CSV, records mode, and theming that matches your design system",
+  "keywords": [
+    "nuxt",
+    "nuxt-module",
+    "excel",
+    "spreadsheet",
+    "xlsx",
+    "csv",
+    "univer",
+    "data-grid"
+  ],
+  "homepage": "https://github.com/BayBreezy/nuxt-excel-editor#readme",
+  "bugs": {
+    "url": "https://github.com/BayBreezy/nuxt-excel-editor/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BayBreezy/nuxt-excel-editor.git"
+  },
+  "license": "MIT",
+  "author": "Behon Baker",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/types.d.mts",
+      "import": "./dist/module.mjs"
+    },
+    "./style.css": "./dist/runtime/nuxt-excel-editor.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "nuxt build docs",
+    "dev": "nuxt dev docs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "generate": "nuxt generate docs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prepack": "nuxt-module-build build",
+    "prepare": "husky",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "test:consumer": "node scripts/test-consumer.mjs",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json && nuxt typecheck docs"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,ts,vue}": [
+      "eslint --fix",
+      "prettier --write --ignore-unknown"
+    ],
+    "*.{json,md,yml,yaml,css,html}": "prettier --write --ignore-unknown"
+  },
+  "dependencies": {
+    "@nuxt/kit": "^4.7.1",
+    "@univerjs/core": "1.6.2",
+    "@univerjs/engine-formula": "1.6.2",
+    "@univerjs/preset-sheets-conditional-formatting": "1.6.2",
+    "@univerjs/preset-sheets-core": "1.6.2",
+    "@univerjs/preset-sheets-data-validation": "1.6.2",
+    "@univerjs/preset-sheets-drawing": "1.6.2",
+    "@univerjs/preset-sheets-filter": "1.6.2",
+    "@univerjs/preset-sheets-find-replace": "1.6.2",
+    "@univerjs/preset-sheets-hyper-link": "1.6.2",
+    "@univerjs/preset-sheets-note": "1.6.2",
+    "@univerjs/preset-sheets-sort": "1.6.2",
+    "@univerjs/preset-sheets-table": "1.6.2",
+    "@univerjs/preset-sheets-thread-comment": "1.6.2",
+    "@univerjs/presets": "1.6.2",
+    "@univerjs/sheets-crosshair-highlight": "1.6.2",
+    "hucre": "1.3.0"
+  },
+  "devDependencies": {
+    "@baybreezy/docd": "0.5.0",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
+    "@nuxt/devtools": "^4.3.0",
+    "@nuxt/eslint-config": "^1.17.0",
+    "@nuxt/module-builder": "1.0.4",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.0.0",
+    "@univerjs/sheets": "1.6.2",
+    "@univerjs/sheets-formula": "1.6.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "nuxt": "4.7.1",
+    "prettier": "^3.10.1",
+    "prettier-plugin-packagejson": "^3.1.0",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.0",
+    "vue": "^3.5.0",
+    "vue-tsc": "^3.0.0"
+  },
+  "peerDependencies": {
+    "nuxt": "^3.13.0 || ^4.0.0",
+    "vue": "^3.5.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

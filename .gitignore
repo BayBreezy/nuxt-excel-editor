@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.nuxt/
+.nuxt-test/
+.output/
+.data/
+.netlify/
+.cache/
+coverage/
+test-results/
+playwright-report/
+*.tgz
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example

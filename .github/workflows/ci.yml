@@ -1,0 +1,105 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NUXT_TELEMETRY_DISABLED: 1
+  HUSKY: 0
+
+jobs:
+  lint:
+    name: Lint, format and typecheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+
+  unit:
+    name: Unit tests and build (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run prepack
+
+  docs:
+    name: Docs browser tests and Netlify build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - run: npm run build
+        env:
+          NITRO_PRESET: netlify
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: docs-playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+
+  consumer:
+    name: Nuxt ${{ matrix.nuxt }} app, ${{ matrix.variant }} (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.13.0 is the oldest supported release; "3" and "4" are the latest of each.
+        nuxt: ['3.13.0', '3', '4']
+        node: [20, 22, 24]
+        variant: [plain]
+        include:
+          - { nuxt: '3', node: 24, variant: nuxt-ui }
+          - { nuxt: '4', node: 24, variant: nuxt-ui }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-consumer.mjs --nuxt ${{ matrix.nuxt }} --variant ${{ matrix.variant }}
+        env:
+          CONSUMER_WORKDIR: ${{ runner.temp }}/consumer
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: consumer-${{ matrix.nuxt }}-${{ matrix.variant }}-node${{ matrix.node }}
+          path: test-results
+          retention-days: 7

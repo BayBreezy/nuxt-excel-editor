@@ -1,0 +1,14 @@
+node_modules
+dist
+.nuxt
+.nuxt-test
+.output
+.data
+.netlify
+coverage
+test-results
+playwright-report
+package-lock.json
+*.tgz
+# MDC component syntax (::name, :::slot) is not standard Markdown.
+docs/content/**/*.md

@@ -1,0 +1,11 @@
+# Docs site: the Nuxt app in ./docs, built with Nitro's Netlify preset.
+# Pages are prerendered to static files; a single function serves the MCP
+# endpoint (/mcp) for coding agents. See docs/nuxt.config.ts.
+[build]
+  command = "npm run build"
+  publish = "docs/.output/public"
+
+[build.environment]
+  NODE_VERSION = "24"
+  NUXT_TELEMETRY_DISABLED = "1"
+  HUSKY = "0"

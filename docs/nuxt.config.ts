@@ -1,0 +1,39 @@
+// The browser tests start their own dev server. A separate build directory and
+// Vite cache let it run next to `npm run dev` without sharing its lock or files.
+const testBuild = process.env.NEE_DOCS_TEST_BUILD === '1'
+const netlify = process.env.NETLIFY === 'true' || process.env.NITRO_PRESET === 'netlify'
+
+export default defineNuxtConfig({
+  ...(testBuild && {
+    buildDir: '.nuxt-test',
+    vite: { cacheDir: 'node_modules/.cache/vite-test' },
+    devtools: { enabled: false },
+  }),
+  extends: ['@baybreezy/docd'],
+  modules: ['../src/module'],
+  // Use the system fallbacks in Docd's font stacks for offline builds.
+  fonts: {
+    families: ['Geist', 'Geist Mono', 'Inter', 'Fira Code'].map((name) => ({ name, provider: 'none' as const })),
+  },
+  // Netlify sets URL to the site's primary address during builds.
+  site: { name: 'Nuxt Excel Editor', url: process.env.NUXT_SITE_URL ?? process.env.URL },
+  // MCP server at /mcp so coding agents can list and read these docs.
+  mcp: {
+    name: 'Nuxt Excel Editor',
+    description: 'Documentation for nuxt-excel-editor, a spreadsheet editor module for Nuxt.',
+    instructions:
+      'Use list-pages to find guides, API reference and examples for the nuxt-excel-editor Nuxt module, then get-page to read one. The component is <NuxtExcelEditor>; module options live under `excelEditor` in nuxt.config.',
+  },
+  nitro: {
+    // Pages are prerendered and served as static files. The server only runs
+    // the MCP endpoint (/mcp) that lets coding agents search these docs.
+    prerender: { crawlLinks: true, routes: ['/'] },
+    // Nitro writes Netlify functions under its root (docs/), but Netlify reads
+    // them from the repository root. Static files stay in docs/.output/public.
+    ...(netlify && { output: { dir: '../.netlify/functions-internal', publicDir: '.output/public' } }),
+  },
+  // Every optional feature is on so the examples can show them.
+  excelEditor: {
+    features: { hyperlink: true, note: true, drawing: true, table: true, comment: true, crosshair: true },
+  },
+})
