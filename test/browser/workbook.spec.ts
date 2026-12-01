@@ -41,7 +41,8 @@ test('renders the Nuxt route and downloads a recalculated workbook', async ({ pa
   await editor.getByRole('tab', { name: 'Budget' }).click()
   expect(await downloadCsv(editor)).toContain('Design,4,$400.00')
   await grid(editor).click({ position: { x: 55, y: 28 } })
-  await page.keyboard.press('ControlOrMeta+Shift+z')
+  // Univer binds redo to Cmd+Shift+Z on macOS and Ctrl+Y elsewhere.
+  await page.keyboard.press(process.platform === 'darwin' ? 'Meta+Shift+z' : 'Control+y')
   await editor.getByRole('tab', { name: 'Budget' }).click()
   expect(await downloadCsv(editor)).toContain('Design,4,$500.00')
 })

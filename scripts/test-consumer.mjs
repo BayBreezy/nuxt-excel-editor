@@ -43,12 +43,13 @@ mkdirSync(cache, { recursive: true })
 
 let tarball = values.tarball && resolve(values.tarball)
 if (!tarball) {
-  const output = execFileSync(npm, ['pack', '--json', '--pack-destination', cache], {
+  // Build first, then pack without lifecycle scripts so stdout is only the JSON report.
+  run(npm, ['run', 'prepack'], { cwd: root })
+  const output = execFileSync(npm, ['pack', '--ignore-scripts', '--json', '--pack-destination', cache], {
     cwd: root,
     stdio: ['ignore', 'pipe', 'inherit'],
   }).toString()
-  // Lifecycle scripts may print before the JSON report.
-  tarball = join(cache, JSON.parse(output.slice(output.indexOf('['))).at(0).filename)
+  tarball = join(cache, JSON.parse(output).at(0).filename)
 }
 if (!existsSync(tarball)) throw new Error(`Tarball not found: ${tarball}`)
 
