@@ -13,7 +13,7 @@
  * Apps are built in $CONSUMER_WORKDIR (default: the OS temp folder).
  */
 import { execFileSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -43,13 +43,14 @@ mkdirSync(cache, { recursive: true })
 
 let tarball = values.tarball && resolve(values.tarball)
 if (!tarball) {
-  // Build first, then pack without lifecycle scripts so stdout is only the JSON report.
+  // Build first, then pack into an empty folder and pick the tarball up from disk.
+  // Lifecycle scripts (husky) print to stdout on some npm versions, so the JSON report is unreliable.
   run(npm, ['run', 'prepack'], { cwd: root })
-  const output = execFileSync(npm, ['pack', '--ignore-scripts', '--json', '--pack-destination', cache], {
-    cwd: root,
-    stdio: ['ignore', 'pipe', 'inherit'],
-  }).toString()
-  tarball = join(cache, JSON.parse(output).at(0).filename)
+  const packDir = mkdtempSync(join(cache, 'pack-'))
+  run(npm, ['pack', '--ignore-scripts', '--pack-destination', packDir], { cwd: root })
+  const [file] = readdirSync(packDir).filter((name) => name.endsWith('.tgz'))
+  if (!file) throw new Error('npm pack did not produce a tarball.')
+  tarball = join(packDir, file)
 }
 if (!existsSync(tarball)) throw new Error(`Tarball not found: ${tarball}`)
 
