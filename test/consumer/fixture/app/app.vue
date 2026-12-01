@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ExcelColumn } from 'nuxt-excel-editor'
+import type { ExcelColumn } from '@baybreezy/nuxt-excel-editor'
 
 interface Item extends Record<string, unknown> {
   id: number

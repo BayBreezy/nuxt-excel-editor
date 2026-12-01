@@ -58,7 +58,7 @@ cpSync(join(root, 'test/consumer/fixture'), dir, { recursive: true })
 
 const dependencies = {
   nuxt: values.nuxt,
-  'nuxt-excel-editor': `file:${tarball}`,
+  '@baybreezy/nuxt-excel-editor': `file:${tarball}`,
   vue: '^3.5.0',
   // Nuxt UI 4 needs Nuxt 4.1+; Nuxt 3 apps use Nuxt UI 3.
   ...(values.variant === 'nuxt-ui' && {

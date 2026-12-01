@@ -5,7 +5,7 @@ const nuxtUi = process.env.CONSUMER_VARIANT === 'nuxt-ui'
 
 export default defineNuxtConfig({
   srcDir: 'app',
-  modules: ['nuxt-excel-editor', ...(nuxtUi ? ['@nuxt/ui'] : [])],
+  modules: ['@baybreezy/nuxt-excel-editor', ...(nuxtUi ? ['@nuxt/ui'] : [])],
   css: nuxtUi ? ['~/assets/nuxt-ui.css'] : [],
   runtimeConfig: { public: { variant: nuxtUi ? 'nuxt-ui' : 'plain' } },
   devtools: { enabled: false },

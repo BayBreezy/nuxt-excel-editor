@@ -1,5 +1,5 @@
 {
-  "name": "nuxt-excel-editor",
+  "name": "@baybreezy/nuxt-excel-editor",
   "version": "0.0.1",
   "description": "A spreadsheet editor for Nuxt: formulas, XLSX and CSV, records mode, and theming that matches your design system",
   "keywords": [
@@ -105,5 +105,8 @@
   },
   "engines": {
     "node": ">=20.19.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

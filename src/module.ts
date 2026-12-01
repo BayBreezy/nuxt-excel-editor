@@ -39,7 +39,7 @@ export interface ModuleOptions {
   prefix: string
   /**
    * Inject the editor stylesheet. Set to `false` to ship your own styles; the
-   * stylesheet is available at `nuxt-excel-editor/style.css`.
+   * stylesheet is available at `@baybreezy/nuxt-excel-editor/style.css`.
    * @default true
    */
   css: boolean
@@ -128,7 +128,7 @@ ${localeEntries.join('\n')}
 
 export default defineNuxtModule<ModuleOptions>({
   meta: {
-    name: 'nuxt-excel-editor',
+    name: '@baybreezy/nuxt-excel-editor',
     configKey: 'excelEditor',
     compatibility: { nuxt: '>=3.13.0' },
   },

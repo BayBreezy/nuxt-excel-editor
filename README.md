@@ -1,6 +1,6 @@
 # Nuxt Excel Editor
 
-[![npm version](https://img.shields.io/npm/v/nuxt-excel-editor)](https://www.npmjs.com/package/nuxt-excel-editor)
+[![npm version](https://img.shields.io/npm/v/@baybreezy/nuxt-excel-editor)](https://www.npmjs.com/package/@baybreezy/nuxt-excel-editor)
 [![CI](https://github.com/BayBreezy/nuxt-excel-editor/actions/workflows/ci.yml/badge.svg)](https://github.com/BayBreezy/nuxt-excel-editor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
@@ -20,15 +20,15 @@ Built on [Univer](https://univer.ai) (canvas grid and formula engine, Apache-2.0
 ## Quick start
 
 ```sh
-npx nuxt module add nuxt-excel-editor
+npx nuxt module add @baybreezy/nuxt-excel-editor
 # or
-npm install nuxt-excel-editor
+npm install @baybreezy/nuxt-excel-editor
 ```
 
 ```ts
 // nuxt.config.ts
 export default defineNuxtConfig({
-  modules: ['nuxt-excel-editor'],
+  modules: ['@baybreezy/nuxt-excel-editor'],
   excelEditor: {
     features: { hyperlink: true, note: true },
   },
@@ -49,7 +49,7 @@ Records mode:
 
 ```vue
 <script setup lang="ts">
-import type { ExcelColumn } from 'nuxt-excel-editor'
+import type { ExcelColumn } from '@baybreezy/nuxt-excel-editor'
 
 const tasks = ref([{ id: 1, title: 'Write the brief', status: 'todo', estimate: 3 }])
 const columns: ExcelColumn[] = [

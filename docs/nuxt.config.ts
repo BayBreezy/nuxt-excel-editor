@@ -20,9 +20,9 @@ export default defineNuxtConfig({
   // MCP server at /mcp so coding agents can list and read these docs.
   mcp: {
     name: 'Nuxt Excel Editor',
-    description: 'Documentation for nuxt-excel-editor, a spreadsheet editor module for Nuxt.',
+    description: 'Documentation for @baybreezy/nuxt-excel-editor, a spreadsheet editor module for Nuxt.',
     instructions:
-      'Use list-pages to find guides, API reference and examples for the nuxt-excel-editor Nuxt module, then get-page to read one. The component is <NuxtExcelEditor>; module options live under `excelEditor` in nuxt.config.',
+      'Use list-pages to find guides, API reference and examples for the @baybreezy/nuxt-excel-editor Nuxt module, then get-page to read one. The component is <NuxtExcelEditor>; module options live under `excelEditor` in nuxt.config.',
   },
   nitro: {
     // Pages are prerendered and served as static files. The server only runs
