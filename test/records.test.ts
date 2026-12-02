@@ -61,11 +61,13 @@ describe('records mode', () => {
     expect(data.name).toBe('Tasks')
     expect(data.freeze).toMatchObject({ ySplit: 1 })
     expect(data.cellData?.[0]?.[0]).toMatchObject({ v: 'Title', s: { bl: 1 } })
-    expect(data.cellData?.[1]?.[1]).toEqual({ v: 4, t: CellValueType.NUMBER })
+    expect(data.cellData?.[1]?.[1]).toMatchObject({ v: 4, t: CellValueType.NUMBER })
     expect(data.cellData?.[1]?.[2]).toMatchObject({ v: 'To do' })
     expect(data.cellData?.[2]?.[3]).toMatchObject({ v: 1 })
     expect(serialToDate(data.cellData?.[1]?.[4]?.v as number).getDate()).toBe(1)
     expect(data.columnData?.[4]?.s).toMatchObject({ n: { pattern: 'yyyy-mm-dd' } })
+    // The date format must be on the cell too, or Univer shows the raw serial number.
+    expect(data.cellData?.[1]?.[4]).toMatchObject({ s: { n: { pattern: 'yyyy-mm-dd' } } })
     const rules = JSON.parse(snapshot.workbook.resources![0]!.data)[RECORDS_SHEET_ID]
     expect(rules.map((rule: { type: string }) => rule.type)).toEqual(['decimal', 'list', 'checkbox', 'date'])
     expect(rules[1]).toMatchObject({ formula1: 'To do,Done' })

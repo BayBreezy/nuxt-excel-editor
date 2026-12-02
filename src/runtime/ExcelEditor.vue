@@ -116,6 +116,13 @@ const emit = defineEmits<{
 type Engine = typeof import('./engine')
 type Editor = ReturnType<Engine['createEditor']>
 type Workbook = ReturnType<Editor['univerAPI']['createWorkbook']>
+
+// `setEditable(false)` alone only flips Univer's workbook flag; clearing cells with Delete and
+// typing into a selected cell still go through. Viewer mode turns off the edit permission points.
+function lockWorkbook(target: Workbook, readonly: boolean) {
+  target.setEditable(!readonly)
+  void target.getWorkbookPermission().setMode(readonly ? 'viewer' : 'editor')
+}
 type Records = typeof import('./records')
 
 const config = useRuntimeConfig().public.excelEditor
@@ -250,13 +257,13 @@ function replaceWorkbook(snapshot?: WorkbookSnapshot) {
     if (snapshot?.activeSheetId && next.getSheetBySheetId(snapshot.activeSheetId)) {
       next.setActiveSheet(snapshot.activeSheetId)
     }
-    next.setEditable(!props.readonly)
+    lockWorkbook(next, props.readonly)
     if (workbook.value) api.disposeUnit(workbook.value.getId())
     workbook.value = next
   } catch (error) {
     if (!workbook.value && previousData) {
       workbook.value = api.createWorkbook(previousData)
-      workbook.value.setEditable(!props.readonly)
+      lockWorkbook(workbook.value, props.readonly)
     }
     throw error
   } finally {
@@ -590,6 +597,13 @@ function bindEvents(currentEngine: Engine) {
       pendingUpdate = setTimeout(publishSnapshot, 50)
     }),
   )
+  // Univer sets up the first workbook's permission points while it starts, after `createWorkbook`
+  // returns, and that overwrites the lock applied there.
+  disposers.push(
+    api.addEvent(Event.LifeCycleChanged, ({ stage }) => {
+      if (stage >= api.Enum.LifecycleStages.Rendered && workbook.value) lockWorkbook(workbook.value, props.readonly)
+    }),
+  )
   disposers.push(
     api.addEvent(Event.BeforeCommandExecute, (event) => {
       if (replacing || !recordsMode.value || event.type !== currentEngine.CommandType.COMMAND) return
@@ -724,7 +738,7 @@ watch(
 )
 watch(
   () => props.readonly,
-  (readonly) => workbook.value?.setEditable(!readonly),
+  (readonly) => workbook.value && lockWorkbook(workbook.value, readonly),
 )
 watch(
   () => props.toolbar,

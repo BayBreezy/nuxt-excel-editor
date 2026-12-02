@@ -229,12 +229,15 @@ export function recordsToSnapshot<Row extends ExcelRecord>(
       ]),
     ),
   }
+  const columnStyles = columns.map((column) => columnStyle(column as ExcelColumn))
   const rowData: IWorksheetData['rowData'] = {}
   rows.forEach((row, index) => {
     const cells: Record<number, ICellData> = {}
     columns.forEach((column, columnIndex) => {
       const cell = toCell(column, row)
-      if (cell.v !== undefined) cells[columnIndex] = cell
+      // Univer does not apply a column's number format to cells that hold a value, so the style
+      // goes on each cell as well as on the column (which still styles new, empty rows).
+      if (cell.v !== undefined) cells[columnIndex] = { ...cell, s: columnStyles[columnIndex] }
     })
     cellData[index + 1] = cells
     const key = recordKey(row, index, options.rowKey)
@@ -246,7 +249,7 @@ export function recordsToSnapshot<Row extends ExcelRecord>(
     columnData[index] = {
       w: column.width ?? (column.type === 'boolean' ? 80 : 140),
       hd: column.hidden ? 1 : 0,
-      s: columnStyle(column as ExcelColumn),
+      s: columnStyles[index],
     }
   })
   const workbook: IWorkbookData = {

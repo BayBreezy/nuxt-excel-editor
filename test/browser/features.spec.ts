@@ -168,9 +168,9 @@ test('gives body-level menus the palette of the last focused editor', async ({ p
   await page.getByRole('checkbox', { name: 'Second editor' }).check()
   const second = page.getByRole('region', { name: 'Second workbook' })
   await ready(second)
-  await grid(second).click({ position: { x: 120, y: 60 } })
+  await grid(second).click({ position: { x: 120, y: 80 } })
   await expect.poll(() => rootVar(page, '--univer-primary-600')).toBe('rgb(213, 136, 245)')
-  await grid(primary).click({ position: { x: 120, y: 60 } })
+  await grid(primary).click({ position: { x: 120, y: 80 } })
   await expect.poll(() => rootVar(page, '--univer-primary-600')).toBe('rgb(39, 109, 99)')
 })
 
@@ -211,6 +211,46 @@ test('edits records, protects read-only columns, and reports changes', async ({ 
 
   await page.getByRole('button', { name: 'Add task' }).click()
   await expect(rows).toContainText('"title": "New task"')
+})
+
+// Read a cell through the editor's exposed Univer API.
+function cell(editor: Locator, address: string, display = false) {
+  return editor.evaluate(
+    (element, [a, d]) => {
+      type ExposedApi = {
+        getActiveWorkbook(): {
+          getActiveSheet(): { getRange(a: string): { getValue(): unknown; getDisplayValue(): string } }
+        }
+      }
+      type Instance = { exposed?: { getUniverAPI?: () => ExposedApi }; parent?: Instance }
+      let component = (element as unknown as { __vueParentComponent?: Instance }).__vueParentComponent
+      while (component && !component.exposed?.getUniverAPI) component = component.parent
+      const range = component.exposed.getUniverAPI().getActiveWorkbook().getActiveSheet().getRange(a)
+      return d ? range.getDisplayValue() : range.getValue()
+    },
+    [address, display] as const,
+  )
+}
+
+test('read-only editors reject typing and clearing cells', async ({ page }) => {
+  await page.goto('/docs/examples/report')
+  const editor = page.getByRole('region', { name: 'Launch plan report' })
+  await ready(editor)
+  // A 20px column header, then 24px rows: y=80 is row 3. Column A starts after a 46px row header.
+  await grid(editor).click({ position: { x: 120, y: 80 } })
+  await page.keyboard.press('Delete')
+  await page.keyboard.type('zz')
+  await page.keyboard.press('Enter')
+  await page.waitForTimeout(300)
+  expect(await cell(editor, 'A3')).toBe('Wireframes')
+})
+
+test('records mode shows dates with their format and accepts them as valid', async ({ page }) => {
+  await page.goto('/docs/examples/crud-grid')
+  const editor = page.getByRole('region', { name: 'Task records' })
+  await ready(editor)
+  expect(await cell(editor, 'F2', true)).toBe('2026-12-01')
+  await expect(page.getByText('All rows are valid.')).toBeVisible()
 })
 
 test('mounting editors does not steal focus or scroll the page', async ({ page }) => {

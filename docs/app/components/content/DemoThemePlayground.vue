@@ -41,7 +41,7 @@ const select = 'h-8 rounded-md border border-input bg-background px-2 text-sm'
 
 <template>
   <div class="flex flex-col gap-4">
-    <div class="grid gap-3 rounded-lg border bg-card p-4 text-sm sm:grid-cols-2 xl:grid-cols-4">
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-3 rounded-lg border bg-card p-4 text-sm">
       <label class="flex flex-col gap-1">
         <span class="font-medium">theme</span>
         <select v-model="theme" :class="select" aria-label="Theme preset">
@@ -76,18 +76,23 @@ const select = 'h-8 rounded-md border border-input bg-background px-2 text-sm'
           <option value="ui-monospace, monospace">Monospace</option>
         </select>
       </label>
-      <label v-for="(token, name) in overrides" :key="name" class="flex items-center gap-2">
-        <input v-model="token.on" type="checkbox" class="rounded border-input" :aria-label="`Override --nee-${name}`" />
+      <label v-for="(token, name) in overrides" :key="name" class="flex min-w-0 items-center gap-2">
+        <input
+          v-model="token.on"
+          type="checkbox"
+          class="shrink-0 rounded border-input"
+          :aria-label="`Override --nee-${name}`"
+        />
         <input
           v-model="token.value"
           type="color"
-          class="h-7 w-9 cursor-pointer rounded border bg-transparent p-0.5"
+          class="h-7 w-9 shrink-0 cursor-pointer rounded border bg-transparent p-0.5"
           :disabled="!token.on"
           :aria-label="`--nee-${name} color`"
         />
-        <code class="text-xs whitespace-nowrap">--nee-{{ name }}</code>
+        <code class="min-w-0 truncate text-xs" :title="`--nee-${name}`">--nee-{{ name }}</code>
       </label>
-      <div class="flex flex-wrap items-center gap-2 sm:col-span-2 xl:col-span-4">
+      <div class="col-span-full flex flex-wrap items-center gap-2">
         <UiButton size="sm" variant="outline" @click="reset">Reset overrides</UiButton>
         <p class="text-xs text-muted-foreground">
           Tip: change the docs theme or dark mode in the sidebar. The editor follows it live.
