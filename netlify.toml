@@ -9,3 +9,4 @@
   NODE_VERSION = "24"
   NUXT_TELEMETRY_DISABLED = "1"
   HUSKY = "0"
+  NUXT_SITE_URL = "https://nuxt-excel-editor.behonbaker.com"
