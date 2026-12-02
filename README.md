@@ -1,8 +1,16 @@
-# Nuxt Excel Editor
+<p align="center">
+  <img src="./docs/public/logo.svg" alt="Nuxt Excel Editor logo" width="96" height="96">
+</p>
+
+<h1 align="center">Nuxt Excel Editor</h1>
+
+<div align="center">
 
 [![npm version](https://img.shields.io/npm/v/@baybreezy/nuxt-excel-editor)](https://www.npmjs.com/package/@baybreezy/nuxt-excel-editor)
 [![CI](https://github.com/BayBreezy/nuxt-excel-editor/actions/workflows/ci.yml/badge.svg)](https://github.com/BayBreezy/nuxt-excel-editor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+
+</div>
 
 A local-first spreadsheet editor for Nuxt 3.13+ and Nuxt 4 (Node.js 20.19+). Drop `<NuxtExcelEditor>` into a page to get an Excel-style workbook with live formulas, multiple sheets, XLSX and CSV files, and a records mode for editing arrays of objects. It reads your design system's tokens, so it looks like the rest of your app.
 

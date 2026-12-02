@@ -13,6 +13,15 @@ export default defineNuxtConfig({
   // one side loses and the page renders blank. Set NUXT_DEVTOOLS=1 to try it again.
   devtools: { enabled: process.env.NUXT_DEVTOOLS === '1' && !testBuild },
   extends: ['@baybreezy/docd'],
+  // The SVG favicon comes from the Docd logo config. These cover browsers without SVG icon support.
+  app: {
+    head: {
+      link: [
+        { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+      ],
+    },
+  },
   modules: ['../src/module'],
   // Use the system fallbacks in Docd's font stacks for offline builds.
   fonts: {

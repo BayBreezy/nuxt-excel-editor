@@ -8,6 +8,12 @@ export default defineAppConfig({
     ui: {
       header: {
         title: 'Nuxt Excel Editor',
+        logo: {
+          light: '/logo.svg',
+          dark: '/logo.svg',
+          alt: 'Nuxt Excel Editor',
+          favicon: '/favicon.svg',
+        },
       },
       expandNav: true,
       extraLinks: [
