@@ -93,6 +93,10 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
+      # npm 10 (bundled with Node 20 and 22) crashes resolving peer dependencies of a fresh
+      # Nuxt 3 install ("reading 'edgesOut'"), with or without this module. The test app only
+      # needs to be installed, so use npm 11 for it. The unit job still runs `npm ci` on npm 10.
+      - run: npm install -g npm@11
       - run: npx playwright install --with-deps chromium
       - run: node scripts/test-consumer.mjs --nuxt ${{ matrix.nuxt }} --variant ${{ matrix.variant }}
         env:

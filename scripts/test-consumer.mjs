@@ -74,7 +74,19 @@ writeFileSync(
 )
 
 const env = { ...process.env, CONSUMER_VARIANT: values.variant, NUXT_TELEMETRY_DISABLED: '1' }
-run(npm, ['install', '--no-audit', '--no-fund', '--loglevel=error'], { cwd: dir, env })
+// Installing resolves the newest releases from the live registry, which can briefly fail
+// right after a publish (missing tarballs, partial metadata). Retry before giving up.
+for (let attempt = 1; ; attempt++) {
+  try {
+    run(npm, ['install', '--no-audit', '--no-fund', '--loglevel=error'], { cwd: dir, env })
+    break
+  } catch (error) {
+    if (attempt === 3) throw error
+    console.log(`\nnpm install failed (attempt ${attempt} of 3), retrying in ${attempt * 15}s`)
+    rmSync(join(dir, 'node_modules'), { recursive: true, force: true })
+    execFileSync('node', ['-e', `setTimeout(() => {}, ${attempt * 15_000})`])
+  }
+}
 run(npm, ['ls', ...Object.keys(dependencies), '--depth=0'], { cwd: dir, env })
 run(npx, ['nuxt', 'typecheck'], { cwd: dir, env })
 run(npx, ['nuxt', 'build'], { cwd: dir, env })
