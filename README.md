@@ -110,11 +110,11 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org) (`fea
 Releases use [changelogen](https://github.com/unjs/changelogen) and a tag-triggered publish workflow.
 
 ```sh
-npm run release -- -r 0.0.1   # first release: use the version already in package.json
-npm run release               # later: the bump comes from the commits (fix = patch, feat = minor, breaking = major)
+npm run release               # the bump comes from the commits (fix = patch, feat = minor, breaking = major)
+npm run release -- -r 1.2.3   # or set the version yourself (it must differ from package.json)
 ```
 
-This updates `CHANGELOG.md`, commits `chore(release): vX.Y.Z`, tags it, pushes, and creates the GitHub release (it reads your token from `gh auth token`). Pushing the tag starts `.github/workflows/release.yml`, which checks that the tag matches `package.json`, runs lint, typecheck and tests, and publishes to npm with provenance. Tags with a suffix such as `v0.1.0-beta.1` publish under the `next` dist-tag.
+This updates `CHANGELOG.md` (edit the generated notes on the GitHub release if you want them friendlier), commits `chore(release): vX.Y.Z`, tags it, pushes, and creates the GitHub release (it reads your token from `gh auth token`). Pushing the tag starts `.github/workflows/release.yml`, which checks that the tag matches `package.json`, runs lint, typecheck and tests, and publishes to npm with provenance. Tags with a suffix such as `v0.1.0-beta.1` publish under the `next` dist-tag.
 
 One-time setup: add an npm automation token as the `NPM_TOKEN` secret in a GitHub environment named `npm` (Settings → Environments).
 
