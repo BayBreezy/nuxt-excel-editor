@@ -97,6 +97,19 @@ npm run prepack         # build dist/
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `docs:` …), checked by commitlint. Staged files are linted and formatted before each commit.
 
+## Releasing
+
+Releases use [changelogen](https://github.com/unjs/changelogen) and a tag-triggered publish workflow.
+
+```sh
+npm run release -- -r 0.0.1   # first release: use the version already in package.json
+npm run release               # later: the bump comes from the commits (fix = patch, feat = minor, breaking = major)
+```
+
+This updates `CHANGELOG.md`, commits `chore(release): vX.Y.Z`, tags it, pushes, and creates the GitHub release (it reads your token from `gh auth token`). Pushing the tag starts `.github/workflows/release.yml`, which checks that the tag matches `package.json`, runs lint, typecheck and tests, and publishes to npm with provenance. Tags with a suffix such as `v0.1.0-beta.1` publish under the `next` dist-tag.
+
+One-time setup: add an npm automation token as the `NPM_TOKEN` secret in a GitHub environment named `npm` (Settings → Environments).
+
 For the optional XLSX interoperability test, save the Apache POI [Excel-authored shared formula workbook](https://github.com/apache/poi/blob/trunk/test-data/spreadsheet/shared_formulas.xlsx) as `excel.xlsx` and export the [Google Sheets sample schedule](https://docs.google.com/spreadsheets/d/1-ppjwDcxqB7YFgDo714C36ixDBU-wQJWqvGHzbPPWRM/export?format=xlsx) as `google.xlsx` into one directory, then run `NEE_EXTERNAL_FIXTURES=/path/to/fixtures npm test`.
 
 ## Not included yet
