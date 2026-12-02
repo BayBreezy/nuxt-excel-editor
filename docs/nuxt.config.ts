@@ -7,8 +7,11 @@ export default defineNuxtConfig({
   ...(testBuild && {
     buildDir: '.nuxt-test',
     vite: { cacheDir: 'node_modules/.cache/vite-test' },
-    devtools: { enabled: false },
   }),
+  // Off by default: Nuxt DevTools 4 bundles Vue DevTools 9 (a release candidate), while
+  // vue-router 5 still uses Vue DevTools 8. Vite pre-bundles `@vue/devtools-kit` once, so
+  // one side loses and the page renders blank. Set NUXT_DEVTOOLS=1 to try it again.
+  devtools: { enabled: process.env.NUXT_DEVTOOLS === '1' && !testBuild },
   extends: ['@baybreezy/docd'],
   modules: ['../src/module'],
   // Use the system fallbacks in Docd's font stacks for offline builds.
