@@ -18,7 +18,7 @@ navLinks:
   - label: Playground
     href: /demo
 badge:
-  label: v0.2
+  label: New
   text: Records mode, live theming and richer XLSX
   href: /docs/guide/records-mode
 headline: Spreadsheets that look like the rest of your app
