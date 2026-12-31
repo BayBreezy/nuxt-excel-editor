@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.0.2
+
+[compare changes](https://github.com/BayBreezy/nuxt-excel-editor/compare/v0.0.1...v0.0.2)
+
+### 📖 Documentation
+
+- Point the package homepage and site URL at the docs site ([239633d](https://github.com/BayBreezy/nuxt-excel-editor/commit/239633d))
+- Add AGENTS.md and import it from CLAUDE.md [skip ci] ([58d98ef](https://github.com/BayBreezy/nuxt-excel-editor/commit/58d98ef))
+
+### ❤️ Contributors
+
+- Behon Baker ([@BayBreezy](https://github.com/BayBreezy))
+
 ## v0.0.1
 
 First release of **Nuxt Excel Editor**, a local-first spreadsheet editor for Nuxt 3.13+ and Nuxt 4 (Node.js 20.19+). Drop `<NuxtExcelEditor>` into a page and get an Excel-style workbook that looks like the rest of your app.

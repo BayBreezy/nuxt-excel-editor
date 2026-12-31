@@ -1,6 +1,6 @@
 {
   "name": "@baybreezy/nuxt-excel-editor",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "A spreadsheet editor for Nuxt: formulas, XLSX and CSV, records mode, and theming that matches your design system",
   "keywords": [
     "nuxt",
